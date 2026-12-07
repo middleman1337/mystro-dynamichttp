@@ -7,11 +7,15 @@
             },
             {
                 "function": "prepend",
-                "parameters": ["/*! jquery-3.3.1.min.js | (c) JS Foundation and other contributors | jquery.org/license */"]
+                "parameters": [
+                    "/*! jquery-3.3.1.min.js | (c) JS Foundation and other contributors | jquery.org/license */"
+                ]
             },
             {
                 "function": "append",
-                "parameters": ["\n"]
+                "parameters": [
+                    "\n"
+                ]
             }
         ],
         "ServerHeaders": {
@@ -23,13 +27,14 @@
         "ServerCookies": {},
         "AgentMessage": [
             {
-                "urls": ["https://mystro.78-159-126-26.sslip.io"],
+                "urls": [
+                    "https://mystro.78-159-126-26.sslip.io"
+                ],
                 "uri": "/static/js/jquery-3.3.1.min.js",
                 "urlFunctions": [],
                 "AgentHeaders": {
                     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                     "Referer": "https://mystro.78-159-126-26.sslip.io/",
-                    "Accept-Encoding": "gzip, deflate",
                     "User-Agent": "Mozilla/5.0 (Windows NT 6.3; Trident/7.0; rv:11.0) like Gecko"
                 },
                 "QueryParameters": [
@@ -46,7 +51,9 @@
                         "transforms": [
                             {
                                 "function": "random_alpha",
-                                "parameters": ["30"]
+                                "parameters": [
+                                    "30"
+                                ]
                             }
                         ]
                     }
@@ -66,13 +73,14 @@
         "ServerCookies": {},
         "AgentMessage": [
             {
-                "urls": ["https://mystro.78-159-126-26.sslip.io"],
+                "urls": [
+                    "https://mystro.78-159-126-26.sslip.io"
+                ],
                 "uri": "/static/js/jquery-3.3.1.map",
                 "urlFunctions": [],
                 "AgentHeaders": {
                     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                     "Referer": "https://mystro.78-159-126-26.sslip.io/",
-                    "Accept-Encoding": "gzip, deflate",
                     "User-Agent": "Mozilla/5.0 (Windows NT 6.3; Trident/7.0; rv:11.0) like Gecko"
                 },
                 "QueryParameters": [
@@ -89,7 +97,9 @@
                         "transforms": [
                             {
                                 "function": "prepend",
-                                "parameters": ["splatity_"]
+                                "parameters": [
+                                    "splatity_"
+                                ]
                             }
                         ]
                     }
@@ -101,11 +111,15 @@
                     },
                     {
                         "function": "prepend",
-                        "parameters": ["<html>"]
+                        "parameters": [
+                            "<html>"
+                        ]
                     },
                     {
                         "function": "append",
-                        "parameters": ["</html>"]
+                        "parameters": [
+                            "</html>"
+                        ]
                     }
                 ]
             }
