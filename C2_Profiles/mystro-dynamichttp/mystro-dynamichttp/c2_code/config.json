@@ -1,0 +1,140 @@
+{
+    "instances": [
+        {
+            "port": 18084,
+            "bind_ip": "127.0.0.1",
+            "debug": false,
+            "use_ssl": false,
+            "key_path": "privkey.pem",
+            "cert_path": "fullchain.pem",
+            "no_match": {
+                "action": "return_file",
+                "redirect": "",
+                "proxy_get": {
+                    "url": "",
+                    "status": 404
+                },
+                "proxy_post": {
+                    "url": "",
+                    "status": 404
+                },
+                "return_file": {
+                    "name": "fake.html",
+                    "status": 404
+                }
+            },
+            "GET": {
+                "ServerBody": [
+                    {
+                        "function": "base64",
+                        "parameters": []
+                    },
+                    {
+                        "function": "prepend",
+                        "parameters": ["/*! jquery-3.3.1.min.js | (c) JS Foundation and other contributors | jquery.org/license */"]
+                    },
+                    {
+                        "function": "append",
+                        "parameters": ["\n"]
+                    }
+                ],
+                "ServerHeaders": {
+                    "Server": "nginx/1.24.0 (Ubuntu)",
+                    "Cache-Control": "max-age=0, no-cache",
+                    "Pragma": "no-cache",
+                    "Content-Type": "application/javascript; charset=utf-8"
+                },
+                "ServerCookies": {},
+                "AgentMessage": [
+                    {
+                        "urls": ["https://mystro.78-159-126-26.sslip.io"],
+                        "uri": "/static/js/jquery-3.3.1.min.js",
+                        "urlFunctions": [],
+                        "AgentHeaders": {
+                            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                            "Referer": "https://mystro.78-159-126-26.sslip.io/",
+                            "Accept-Encoding": "gzip, deflate",
+                            "User-Agent": "Mozilla/5.0 (Windows NT 6.3; Trident/7.0; rv:11.0) like Gecko"
+                        },
+                        "QueryParameters": [
+                            {
+                                "name": "q",
+                                "value": "message",
+                                "transforms": []
+                            }
+                        ],
+                        "Cookies": [
+                            {
+                                "name": "__cfduid",
+                                "value": "",
+                                "transforms": [
+                                    {
+                                        "function": "random_alpha",
+                                        "parameters": ["30"]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Body": []
+                    }
+                ]
+            },
+            "POST": {
+                "ServerBody": [],
+                "ServerHeaders": {
+                    "Server": "nginx/1.24.0 (Ubuntu)",
+                    "Cache-Control": "max-age=0, no-cache",
+                    "Pragma": "no-cache",
+                    "Content-Type": "application/javascript; charset=utf-8"
+                },
+                "ServerCookies": {},
+                "AgentMessage": [
+                    {
+                        "urls": ["https://mystro.78-159-126-26.sslip.io"],
+                        "uri": "/static/js/jquery-3.3.1.map",
+                        "urlFunctions": [],
+                        "AgentHeaders": {
+                            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                            "Referer": "https://mystro.78-159-126-26.sslip.io/",
+                            "Accept-Encoding": "gzip, deflate",
+                            "User-Agent": "Mozilla/5.0 (Windows NT 6.3; Trident/7.0; rv:11.0) like Gecko"
+                        },
+                        "QueryParameters": [
+                            {
+                                "name": "v",
+                                "value": "3.3.1",
+                                "transforms": []
+                            }
+                        ],
+                        "Cookies": [
+                            {
+                                "name": "BobCookie",
+                                "value": "splat",
+                                "transforms": [
+                                    {
+                                        "function": "prepend",
+                                        "parameters": ["splatity_"]
+                                    }
+                                ]
+                            }
+                        ],
+                        "Body": [
+                            {
+                                "function": "base64",
+                                "parameters": []
+                            },
+                            {
+                                "function": "prepend",
+                                "parameters": ["<html>"]
+                            },
+                            {
+                                "function": "append",
+                                "parameters": ["</html>"]
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

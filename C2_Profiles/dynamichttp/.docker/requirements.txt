@@ -1,4 +1,0 @@
-pycryptodome
-mythic-container==0.6.9
-sanic==21.6
-requests
