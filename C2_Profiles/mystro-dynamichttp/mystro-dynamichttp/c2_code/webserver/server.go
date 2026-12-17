@@ -32,12 +32,16 @@ type Server struct {
 	routes   []route
 }
 
+// MaxBodyBytes bounds the body the profile takes from a client and the
+// answer it takes from the team server.
+const MaxBodyBytes = 16 << 20
+
 // Start brings the listener of one instance up.
 func Start(instance InstanceConfig) error {
 	server := &Server{
 		instance: instance,
 		client: &http.Client{
-			Timeout: 600 * time.Second,
+			Timeout: 60 * time.Second,
 			CheckRedirect: func(request *http.Request, via []*http.Request) error {
 				return http.ErrUseLastResponse
 			},
@@ -50,10 +54,19 @@ func Start(instance InstanceConfig) error {
 	handler := http.HandlerFunc(server.handle)
 	var listener http.Handler = handler
 	logging.LogInfo("[+] the profile listens on", "address", address)
-	if instance.UseSSL {
-		return http.ListenAndServeTLS(address, instance.CertPath, instance.KeyPath, listener)
+	httpServer := &http.Server{
+		Addr:              address,
+		Handler:           listener,
+		ReadHeaderTimeout: 10 * time.Second,
+		ReadTimeout:       60 * time.Second,
+		WriteTimeout:      120 * time.Second,
+		IdleTimeout:       90 * time.Second,
+		MaxHeaderBytes:    1 << 20,
 	}
-	return http.ListenAndServe(address, listener)
+	if instance.UseSSL {
+		return httpServer.ListenAndServeTLS(instance.CertPath, instance.KeyPath)
+	}
+	return httpServer.ListenAndServe()
 }
 
 func (s *Server) address() string {
@@ -167,7 +180,7 @@ func (s *Server) messageOf(request *http.Request, entry route, matched []string)
 		}
 		return matched[1], nil
 	default:
-		body, err := io.ReadAll(request.Body)
+		body, err := io.ReadAll(io.LimitReader(request.Body, MaxBodyBytes))
 		if err != nil {
 			return "", err
 		}
@@ -192,7 +205,7 @@ func (s *Server) forward(message []byte) ([]byte, int, error) {
 		return nil, 0, err
 	}
 	defer response.Body.Close()
-	body, err := io.ReadAll(response.Body)
+	body, err := io.ReadAll(io.LimitReader(response.Body, MaxBodyBytes))
 	if err != nil {
 		return nil, 0, err
 	}
@@ -245,7 +258,7 @@ func (s *Server) fetch(address string, request *http.Request) ([]byte, error) {
 		return nil, err
 	}
 	defer response.Body.Close()
-	return io.ReadAll(response.Body)
+	return io.ReadAll(io.LimitReader(response.Body, MaxBodyBytes))
 }
 
 // decoyFile reads the file the profile shows to everything that is not the
